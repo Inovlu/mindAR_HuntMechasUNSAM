@@ -8,7 +8,7 @@
       ]
     },
     {
-      "source": "/assets_opt_v003/(.*)\\.glb",
+      "source": "/assets_opt_v006/(.*)\\.glb",
       "headers": [
         { "key": "Content-Type", "value": "model/gltf-binary" },
         { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }

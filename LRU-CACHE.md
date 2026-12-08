@@ -49,7 +49,7 @@ El controlador emite mensajes `[GLB LRU]` para cargas, hits, pérdidas, expulsio
 
 ## Archivos y rutas
 
-Los GLB se cargan desde `assets_opt_v003/`, la única carpeta de modelos de la aplicación. El archivo de targets sigue configurado como `./targets/targets.mind`, por lo que la estructura puede servirse desde una ruta raíz o subruta estática compatible.
+Los GLB se cargan desde `assets_opt_v006/`, la carpeta de modelos de la aplicación. El archivo de targets sigue configurado como `./targets/targets.mind`, por lo que la estructura puede servirse desde una ruta raíz o subruta estática compatible.
 
 ## Rendimiento
 

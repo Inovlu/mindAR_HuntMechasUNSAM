@@ -981,7 +981,7 @@
         const MAX_CACHED_MODELS = 3;
         const MAX_PIXEL_RATIO = 2;
         const params = new URLSearchParams(location.search);
-        const MODEL_DIR = 'assets_opt_v003';
+        const MODEL_DIR = 'assets_opt_v006';
         // Test-only: append ?lightMaterial to replace the GLB's PBR material with Lambert.
         const USE_LIGHT_MATERIAL = params.has('lightMaterial');
         console.info(`[GLB LRU] Using models from ${MODEL_DIR}/, ${USE_LIGHT_MATERIAL ? 'light' : 'original'} material`);
