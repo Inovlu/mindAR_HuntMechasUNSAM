@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="preload" href="./targets/targets.mind" as="fetch" crossorigin />
+    <link rel="preload" href="./targets/targets.mind?v=ff330792bc71" as="fetch" crossorigin />
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
     <style>
@@ -930,7 +930,7 @@
         <button id="discard-photo-button" type="button">Descartar</button>
       </div>
     </section>
-    <a-scene mindar-image="imageTargetSrc: ./targets/targets.mind; filterMinCF: 0.0001; filterBeta: 10; warmupTolerance: 3; missTolerance: 1; autoStart: false; uiLoading: no; uiScanning: no; uiError: no;" color-space="sRGB" renderer="colorManagement: true; antialias: false" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-scene mindar-image="imageTargetSrc: ./targets/targets.mind?v=ff330792bc71; filterMinCF: 0.0001; filterBeta: 10; warmupTolerance: 3; missTolerance: 1; autoStart: false; uiLoading: no; uiScanning: no; uiError: no;" color-space="sRGB" renderer="colorManagement: true; antialias: false" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
       <a-entity mindar-image-target="targetIndex: 0">
@@ -1050,7 +1050,7 @@
           }
 
           scene.addEventListener('arReady', () => {
-            const mind = resourceEntry(new URL('./targets/targets.mind', document.baseURI).href);
+            const mind = resourceEntry(new URL('./targets/targets.mind?v=ff330792bc71', document.baseURI).href);
             Object.assign(data.startup, {
               arReadyMs: Math.round(performance.now()),
               mindDownloadMs: mind ? Math.round(mind.responseEnd - mind.startTime) : null,
@@ -1559,7 +1559,7 @@
 
         async function prepareStartup() {
           const progressFill = document.getElementById('startup-progress-fill');
-          const targetUrl = new URL('./targets/targets.mind', document.baseURI);
+          const targetUrl = new URL('./targets/targets.mind?v=ff330792bc71', document.baseURI);
           const startedAt = performance.now();
           try {
             const response = await fetch(targetUrl);

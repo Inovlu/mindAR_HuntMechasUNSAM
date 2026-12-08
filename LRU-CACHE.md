@@ -58,7 +58,7 @@ Los GLB se cargan desde `assets_opt_v006/`, la carpeta de modelos de la aplicaci
 - Mientras un target detectado espera su modelo, se muestra un anillo giratorio sobre el target.
 - `?stats` muestra el panel de A-Frame (FPS, tiempo por frame, triángulos, draw calls).
 - `?metrics` registra métricas `[Metrics]` en la consola: tiempo hasta `arReady`, descarga de `targets.mind`, y por modelo el tiempo de descarga, decodificación y de target encontrado a modelo visible; además FPS y tiempo de frame p50/p95 cada 5 s. En la consola, `arMetrics.summary()` muestra tablas y un resumen, y `copy(arMetrics.export())` copia todos los datos como JSON. La memoria (`heapMB`) solo está disponible en Chrome.
-- `vercel.json` sirve `targets.mind` como `application/json` para que Vercel lo comprima (no comprime `application/octet-stream`), y agrega `Cache-Control` de un día para `.mind` y `.glb`.
+- `vercel.json` sirve `targets.mind` como `application/json` para que Vercel lo comprima (no comprime `application/octet-stream`). Los `.mind` se revalidan en cada solicitud y la URL lleva una versión basada en el hash del archivo; actualizá el parámetro `v` en `index.html` al reemplazar los targets. Los `.glb` conservan caché de un día.
 
 ## Detalle de URL de A-Frame
 
