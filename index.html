@@ -913,7 +913,7 @@
         <button id="discard-photo-button" type="button">Descartar</button>
       </div>
     </section>
-    <a-scene mindar-image="imageTargetSrc: ./targets/targets.mind?v=ff330792bc71; filterMinCF: 0.0001; filterBeta: 10; warmupTolerance: 3; missTolerance: 1; autoStart: false; uiLoading: no; uiScanning: no; uiError: no;" color-space="sRGB" renderer="colorManagement: true; antialias: false" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-scene mindar-image="imageTargetSrc: ./targets/targets.mind?v=ff330792bc71; filterMinCF: 0.001; filterBeta: 500; warmupTolerance: 5; missTolerance: 2; autoStart: false; uiLoading: no; uiScanning: no; uiError: no;" color-space="sRGB" renderer="colorManagement: true; antialias: false" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
       <a-entity mindar-image-target="targetIndex: 0">
@@ -1275,9 +1275,9 @@
             return;
           }
 
-          entity.setAttribute('position', '0 -2 1');
+          entity.setAttribute('position', '0 -5 2');
           entity.setAttribute('rotation', '0 0 0');
-          entity.setAttribute('scale', '3 3 3');
+          entity.setAttribute('scale', '3.5 3.5 3.5');
           entity.setAttribute('visible', false);
 
           entity.addEventListener('model-loaded', () => {
