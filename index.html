@@ -935,8 +935,7 @@
               <path d="M34 22h2"/>
             </svg>
             <div>
-              <h2>Encuadrá despacio</h2>
-              <p>Cuando encuentres un mecha, alejá el celular lentamente para verlo completo. Los movimientos bruscos pueden hacer que tiemble o desaparezca.</p>
+              <h2>Mové el celular despacio</h2>
             </div>
           </article>
           <article class="tip-item">
@@ -945,7 +944,7 @@
             </svg>
             <div>
               <h2>Buscá buena luz</h2>
-              <p>Con buena iluminación, los mechas se detectan mejor. Si tu celular lo permite, activá el flash con el botón de la pantalla.</p>
+              <p>Usá buena luz; si hace falta, activá el flash.</p>
             </div>
           </article>
         </div>
@@ -1020,7 +1019,7 @@
         <button id="discard-photo-button" type="button">Descartar</button>
       </div>
     </section>
-    <a-scene mindar-image="imageTargetSrc: ./targets/targets.mind?v=20261218-2; filterMinCF: 0.0001; filterBeta: 150; warmupTolerance: 7; missTolerance: 2; autoStart: false; uiLoading: no; uiScanning: no; uiError: no;" color-space="sRGB" renderer="colorManagement: true; antialias: false" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-scene mindar-image="imageTargetSrc: ./targets/targets.mind?v=20261218-2; filterMinCF: 0.0001; filterBeta: 10; warmupTolerance: 7; missTolerance: 2; autoStart: false; uiLoading: no; uiScanning: no; uiError: no;" color-space="sRGB" renderer="colorManagement: true; antialias: false" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
       <a-entity mindar-image-target="targetIndex: 0">
@@ -1424,7 +1423,7 @@
 
           entity.setAttribute('position', '0 -5 0.05');
           entity.setAttribute('rotation', '0 0 0');
-          entity.setAttribute('scale', '2 2 2');
+          entity.setAttribute('scale', '1.5 1.5 1.5');
           entity.setAttribute('visible', false);
 
           entity.addEventListener('model-loaded', () => {
