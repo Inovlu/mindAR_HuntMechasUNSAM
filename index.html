@@ -207,6 +207,9 @@
         opacity: 0;
         pointer-events: none;
       }
+      #photo-preview.is-fading-in {
+        opacity: 0;
+      }
       #photo-preview-heading,
       #photo-preview-frame,
       #photo-preview-actions {
@@ -1629,11 +1632,16 @@
         }
 
         function showPhotoPreview(blob, fileName) {
+          const preview = document.getElementById('photo-preview');
           previewBlob = blob;
           previewFileName = fileName;
           previewUrl = URL.createObjectURL(blob);
           document.getElementById('photo-preview-image').src = previewUrl;
-          document.getElementById('photo-preview').hidden = false;
+          preview.classList.add('is-fading-in');
+          preview.hidden = false;
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => preview.classList.remove('is-fading-in'));
+          });
         }
 
         async function clearPhotoPreview() {
