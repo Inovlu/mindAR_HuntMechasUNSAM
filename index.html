@@ -292,7 +292,8 @@
           font-size: 0.84rem;
         }
       }
-      #home-screen {
+      #home-screen,
+      #tips-screen {
         position: fixed;
         inset: 0;
         z-index: 10000;
@@ -305,7 +306,8 @@
         background-color: #081a2b;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='%23729bc0' fill-opacity='.2'%3E%3Ccircle cx='13' cy='21' r='1'/%3E%3Ccircle cx='54' cy='12' r='.8'/%3E%3Ccircle cx='98' cy='29' r='1.1'/%3E%3Ccircle cx='31' cy='61' r='.8'/%3E%3Ccircle cx='78' cy='53' r='1'/%3E%3Ccircle cx='116' cy='72' r='.8'/%3E%3Ccircle cx='17' cy='103' r='1.1'/%3E%3Ccircle cx='61' cy='91' r='.8'/%3E%3Ccircle cx='101' cy='117' r='1'/%3E%3C/g%3E%3C/svg%3E");
       }
-      #home-screen[hidden] {
+      #home-screen[hidden],
+      #tips-screen[hidden] {
         display: none;
       }
       .home-card {
@@ -428,6 +430,68 @@
       }
       #start-hunt-button:disabled {
         cursor: wait;
+      }
+      #tips-title {
+        margin: 0 0 24px;
+        color: #ffffff;
+        font-family: "Rajdhani", sans-serif;
+        font-size: clamp(2rem, 8vw, 2.8rem);
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .tips-list {
+        display: grid;
+        gap: 16px;
+      }
+      .tip-item {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        align-items: start;
+        gap: 16px;
+        padding: 16px;
+        border: 1px solid rgba(161, 193, 219, 0.3);
+        border-radius: 3px;
+        background: rgba(7, 23, 38, 0.62);
+      }
+      .tip-icon {
+        width: 36px;
+        height: 36px;
+        color: var(--light-blue);
+      }
+      .tip-item h2 {
+        margin: 0 0 5px;
+        color: #ffffff;
+        font-family: "Rajdhani", sans-serif;
+        font-size: 1.08rem;
+        font-weight: 700;
+      }
+      .tip-item p {
+        margin: 0;
+        color: #e0eaf2;
+        font-size: 0.96rem;
+        line-height: 1.55;
+      }
+      #tips-continue-button {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 22px;
+        border: 1px solid var(--accent-blue);
+        border-radius: 3px;
+        background: var(--accent-blue);
+        color: var(--deep-blue);
+        font: 900 0.92rem "Rajdhani", sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #tips-continue-button:hover {
+        background: var(--metal-blue);
+      }
+      #tips-continue-button:focus-visible {
+        outline: 2px solid var(--titanium);
+        outline-offset: 3px;
       }
       #home-screen.is-loading #start-hunt-button {
         display: none;
@@ -766,7 +830,8 @@
         }
       }
       @media (max-width: 420px) {
-        #home-screen {
+        #home-screen,
+        #tips-screen {
           padding-right: 16px;
           padding-left: 16px;
         }
@@ -813,6 +878,35 @@
             No se pudo iniciar la cámara o el sistema de realidad aumentada. Revisá los permisos e intentá nuevamente.
           </p>
         </div>
+      </section>
+    </main>
+    <main id="tips-screen" aria-labelledby="tips-title" hidden>
+      <section class="home-card">
+        <h1 id="tips-title">Consejos</h1>
+        <div class="tips-list">
+          <article class="tip-item">
+            <svg class="tip-icon" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 17V11a3 3 0 0 1 3-3h6M31 8h6a3 3 0 0 1 3 3v6M40 31v6a3 3 0 0 1-3 3h-6M17 40h-6a3 3 0 0 1-3-3v-6"/>
+              <path d="M18 18h12v12H18zM12 24h4m16 0h4m-12-12v4m0 16v4"/>
+            </svg>
+            <div>
+              <h2>Encuadrá despacio</h2>
+              <p>Cuando encuentres un mecha, alejá el celular lentamente para verlo completo. Los movimientos bruscos pueden hacer que tiemble o desaparezca.</p>
+            </div>
+          </article>
+          <article class="tip-item">
+            <svg class="tip-icon" aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 31c0-2.5-1-4-2.6-5.8A11 11 0 1 1 32.6 25c-1.6 1.8-2.6 3.3-2.6 6"/>
+              <path d="M19 35h10m-9 4h8M24 2v3M5 21h3m32 0h3M8.8 7.8l2.2 2.2m26-2.2-2.2 2.2"/>
+              <path d="m27 13-7 10h6l-2 8 8-12h-6l1-6z"/>
+            </svg>
+            <div>
+              <h2>Buscá buena luz</h2>
+              <p>Con buena iluminación, los mechas se detectan mejor. Si tu celular lo permite, activá el flash con el botón de la pantalla.</p>
+            </div>
+          </article>
+        </div>
+        <button id="tips-continue-button" type="button">Entendido</button>
       </section>
     </main>
     <dialog class="info-dialog" id="help-dialog" aria-labelledby="help-title">
@@ -1548,6 +1642,8 @@
         const discardPhotoButton = document.getElementById('discard-photo-button');
         const homeScreen = document.getElementById('home-screen');
         const startHuntButton = document.getElementById('start-hunt-button');
+        const tipsScreen = document.getElementById('tips-screen');
+        const tipsContinueButton = document.getElementById('tips-continue-button');
         const startupMessage = document.getElementById('startup-message');
         const startupProgress = document.getElementById('startup-progress');
 
@@ -1569,6 +1665,8 @@
 
         function showStartupError(error) {
           console.error('[AR] Failed to start MindAR', error);
+          tipsScreen.hidden = true;
+          homeScreen.hidden = false;
           homeScreen.classList.remove('is-loading', 'is-ready', 'is-preparing');
           homeScreen.classList.add('is-error');
           startupMessage.textContent = 'No se pudo preparar la caza';
@@ -1633,13 +1731,7 @@
           }
         }
 
-        startHuntButton.addEventListener('click', () => {
-          if (homeScreen.classList.contains('is-error')) {
-            window.location.reload();
-            return;
-          }
-          if (!homeScreen.classList.contains('is-ready')) return;
-
+        function startCamera() {
           homeScreen.classList.remove('is-ready');
           homeScreen.classList.add('is-loading');
           startupMessage.textContent = 'Preparando la cámara…';
@@ -1653,6 +1745,24 @@
           } catch (error) {
             showStartupError(error);
           }
+        }
+
+        startHuntButton.addEventListener('click', () => {
+          if (homeScreen.classList.contains('is-error')) {
+            window.location.reload();
+            return;
+          }
+          if (!homeScreen.classList.contains('is-ready')) return;
+
+          homeScreen.hidden = true;
+          tipsScreen.hidden = false;
+          tipsContinueButton.focus();
+        });
+
+        tipsContinueButton.addEventListener('click', () => {
+          tipsScreen.hidden = true;
+          homeScreen.hidden = false;
+          startCamera();
         });
         prepareStartup();
 
