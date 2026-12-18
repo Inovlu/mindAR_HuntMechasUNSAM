@@ -305,6 +305,13 @@
         padding-bottom: max(24px, env(safe-area-inset-bottom));
         background-color: #081a2b;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='%23729bc0' fill-opacity='.2'%3E%3Ccircle cx='13' cy='21' r='1'/%3E%3Ccircle cx='54' cy='12' r='.8'/%3E%3Ccircle cx='98' cy='29' r='1.1'/%3E%3Ccircle cx='31' cy='61' r='.8'/%3E%3Ccircle cx='78' cy='53' r='1'/%3E%3Ccircle cx='116' cy='72' r='.8'/%3E%3Ccircle cx='17' cy='103' r='1.1'/%3E%3Ccircle cx='61' cy='91' r='.8'/%3E%3Ccircle cx='101' cy='117' r='1'/%3E%3C/g%3E%3C/svg%3E");
+        opacity: 1;
+        transition: opacity 240ms ease;
+      }
+      #home-screen.is-fading-out,
+      #tips-screen.is-fading-out {
+        opacity: 0;
+        pointer-events: none;
       }
       #home-screen[hidden],
       #tips-screen[hidden] {
@@ -472,22 +479,48 @@
         font-size: 0.96rem;
         line-height: 1.55;
       }
-      #tips-continue-button {
-        width: 100%;
-        min-height: 48px;
+      .tips-actions {
+        display: flex;
+        gap: 12px;
         margin-top: 22px;
-        border: 1px solid var(--accent-blue);
+      }
+      .tips-actions button {
+        min-height: 48px;
         border-radius: 3px;
-        background: var(--accent-blue);
-        color: var(--deep-blue);
         font: 900 0.92rem "Rajdhani", sans-serif;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
       }
+      #tips-back-button {
+        flex: 0 0 auto;
+        padding: 0 20px;
+        border: 1px solid rgba(207, 222, 234, 0.58);
+        background: rgba(114, 155, 192, 0.12);
+        color: var(--titanium);
+      }
+      #tips-continue-button {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 0 16px;
+        border: 1px solid var(--accent-blue);
+        background: var(--accent-blue);
+        color: var(--deep-blue);
+      }
+      #tips-back-button:hover {
+        background: rgba(114, 155, 192, 0.2);
+      }
       #tips-continue-button:hover {
         background: var(--metal-blue);
+      }
+      .tips-actions button:disabled {
+        cursor: wait;
+        opacity: 0.7;
+      }
+      .tips-actions button:focus-visible {
+        outline: 2px solid var(--titanium);
+        outline-offset: 3px;
       }
       #tips-continue-button:focus-visible {
         outline: 2px solid var(--titanium);
@@ -905,7 +938,10 @@
             </div>
           </article>
         </div>
-        <button id="tips-continue-button" type="button">Entendido</button>
+        <div class="tips-actions">
+          <button id="tips-back-button" type="button">Volver</button>
+          <button id="tips-continue-button" type="button">Entendido</button>
+        </div>
       </section>
     </main>
     <dialog class="info-dialog" id="help-dialog" aria-labelledby="help-title">
@@ -1640,6 +1676,7 @@
         const homeScreen = document.getElementById('home-screen');
         const startHuntButton = document.getElementById('start-hunt-button');
         const tipsScreen = document.getElementById('tips-screen');
+        const tipsBackButton = document.getElementById('tips-back-button');
         const tipsContinueButton = document.getElementById('tips-continue-button');
         const startupMessage = document.getElementById('startup-message');
         const startupProgress = document.getElementById('startup-progress');
@@ -1660,10 +1697,41 @@
           document.getElementById('credits-dialog').showModal();
         });
 
+        function hideScreen(screen) {
+          if (screen.hidden) return Promise.resolve();
+          screen.classList.add('is-fading-out');
+          return new Promise((resolve) => {
+            let timeoutId;
+            const finish = () => {
+              window.clearTimeout(timeoutId);
+              screen.removeEventListener('transitionend', onTransitionEnd);
+              screen.hidden = true;
+              screen.classList.remove('is-fading-out');
+              resolve();
+            };
+            const onTransitionEnd = (event) => {
+              if (event.target === screen && event.propertyName === 'opacity') finish();
+            };
+            screen.addEventListener('transitionend', onTransitionEnd);
+            timeoutId = window.setTimeout(finish, 300);
+          });
+        }
+
+        function showScreen(screen) {
+          screen.hidden = false;
+          screen.classList.add('is-fading-out');
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => screen.classList.remove('is-fading-out'));
+          });
+        }
+
+        async function transitionScreens(from, to) {
+          await hideScreen(from);
+          showScreen(to);
+        }
+
         function showStartupError(error) {
           console.error('[AR] Failed to start MindAR', error);
-          tipsScreen.hidden = true;
-          homeScreen.hidden = false;
           homeScreen.classList.remove('is-loading', 'is-ready', 'is-preparing');
           homeScreen.classList.add('is-error');
           startupMessage.textContent = 'No se pudo preparar la caza';
@@ -1671,15 +1739,17 @@
           startupProgress.setAttribute('aria-valuenow', '0');
           startHuntButton.disabled = false;
           startHuntButton.textContent = 'Recargar página';
+          tipsContinueButton.disabled = false;
+          tipsContinueButton.textContent = 'Entendido';
+          if (!tipsScreen.hidden) transitionScreens(tipsScreen, homeScreen);
+          else if (homeScreen.hidden) showScreen(homeScreen);
         }
 
-        scene.addEventListener('arReady', () => {
-          homeScreen.classList.add('is-scanning');
-          window.setTimeout(() => {
-            document.body.classList.add('ar-active');
-            homeScreen.hidden = true;
-            homeScreen.classList.remove('is-loading', 'is-preparing', 'is-ready', 'is-scanning');
-          }, 350);
+        scene.addEventListener('arReady', async () => {
+          await hideScreen(tipsScreen);
+          document.body.classList.add('ar-active');
+          homeScreen.hidden = true;
+          homeScreen.classList.remove('is-loading', 'is-preparing', 'is-ready', 'is-scanning');
         }, { once: true });
 
         scene.addEventListener('arError', (event) => {
@@ -1729,12 +1799,8 @@
         }
 
         function startCamera() {
-          homeScreen.classList.remove('is-ready');
-          homeScreen.classList.add('is-loading');
-          startupMessage.textContent = 'Preparando la cámara…';
-          startupProgress.removeAttribute('aria-valuenow');
-          document.getElementById('startup-progress-fill').classList.add('is-indeterminate');
-          startHuntButton.disabled = true;
+          tipsContinueButton.disabled = true;
+          tipsContinueButton.textContent = 'Iniciando cámara…';
           try {
             const arSystem = scene.systems['mindar-image-system'];
             if (!arSystem) throw new Error('MindAR image system is not available');
@@ -1751,14 +1817,14 @@
           }
           if (!homeScreen.classList.contains('is-ready')) return;
 
-          homeScreen.hidden = true;
-          tipsScreen.hidden = false;
-          tipsContinueButton.focus();
+          transitionScreens(homeScreen, tipsScreen).then(() => tipsContinueButton.focus());
+        });
+
+        tipsBackButton.addEventListener('click', () => {
+          transitionScreens(tipsScreen, homeScreen).then(() => startHuntButton.focus());
         });
 
         tipsContinueButton.addEventListener('click', () => {
-          tipsScreen.hidden = true;
-          homeScreen.hidden = false;
           startCamera();
         });
         prepareStartup();
