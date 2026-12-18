@@ -1007,6 +1007,33 @@
           'Roman_Brucoli_optimizado.glb',
           'Virna_Vianello_optimizado.glb'
         ].map((file) => `${MODEL_DIR}/${file}`);
+        const artistNames = [
+          'Abigail Bernardez',
+          'Agustina López Stronati',
+          'Agustín Pina',
+          'Agustín Sadrán',
+          'Aldana Cueva',
+          'Amy Lindo',
+          'Camila Casolati',
+          'Luciano Cespi',
+          'Federico Pracias',
+          'Francisco Rizzo',
+          'Francisco Silva',
+          'July Kyba',
+          'Luca Violi',
+          'Maite Rodriguez',
+          'Pedro Mamciz',
+          'Ariadna Robles',
+          'Román Carrizo',
+          'Roque Casarella',
+          'Simón Lustou',
+          'Sofía Cravero',
+          'Irina Silva',
+          'Melody Ramos',
+          'Facundo Piputto',
+          'Román Brúcoli',
+          'Virna Vianello'
+        ];
 
         const scene = document.querySelector('a-scene');
         // Append ?stats to show A-Frame's FPS/triangles overlay.
@@ -1416,7 +1443,7 @@
           });
         }
 
-        async function capturePhoto() {
+        async function capturePhoto(creditLabel) {
           const glCanvas = scene.canvas;
           const video = document.querySelector('video');
           const width = window.innerWidth;
@@ -1440,6 +1467,7 @@
             // Re-render right before reading so the WebGL buffer isn't empty (no preserveDrawingBuffer).
             scene.renderer.render(scene.object3D, scene.camera);
             ctx.drawImage(glCanvas, glRect.left, glRect.top, glRect.width, glRect.height);
+            drawPhotoCredit(ctx, creditLabel, width, height);
 
             return await new Promise((resolve, reject) => {
               output.toBlob((blob) => {
@@ -1453,10 +1481,48 @@
           }
         }
 
-        function photoFileName() {
-          const tracked = [...activeTargets].reverse().find((index) => modelPaths[index]);
-          const model = tracked !== undefined
-            ? modelPaths[tracked].split('/').pop().replace(/_optimizados?\.glb$/, '').replace(/\.glb$/, '')
+        function drawPhotoCredit(ctx, label, width, height) {
+          const margin = 16;
+          const paddingX = 12;
+          const paddingY = 8;
+          let fontSize = Math.max(14, Math.min(20, width * 0.045));
+          const maxTextWidth = width - margin * 2 - paddingX * 2;
+
+          ctx.save();
+          ctx.font = `600 ${fontSize}px Barlow, sans-serif`;
+          while (ctx.measureText(label).width > maxTextWidth && fontSize > 12) {
+            fontSize -= 1;
+            ctx.font = `600 ${fontSize}px Barlow, sans-serif`;
+          }
+
+          const boxWidth = Math.min(width - margin * 2, ctx.measureText(label).width + paddingX * 2);
+          const boxHeight = fontSize + paddingY * 2;
+          const x = margin;
+          const y = Math.max(margin, height - margin - boxHeight);
+
+          ctx.fillStyle = 'rgba(4, 15, 27, 0.84)';
+          ctx.fillRect(x, y, boxWidth, boxHeight);
+          ctx.strokeStyle = 'rgba(114, 155, 192, 0.9)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 0.5, y + 0.5, boxWidth - 1, boxHeight - 1);
+          ctx.fillStyle = '#CFDEEA';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, x + paddingX, y + boxHeight / 2, maxTextWidth);
+          ctx.restore();
+        }
+
+        function currentTargetIndex() {
+          return [...activeTargets].reverse().find((index) => modelPaths[index]);
+        }
+
+        function photoArtistLabel(targetIndex) {
+          const artist = targetIndex === undefined ? null : artistNames[targetIndex];
+          return `Estudiante: ${artist || 'No encontrado'}`;
+        }
+
+        function photoFileName(targetIndex) {
+          const model = targetIndex !== undefined
+            ? modelPaths[targetIndex].split('/').pop().replace(/_optimizados?\.glb$/, '').replace(/\.glb$/, '')
             : 'foto';
           const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
           return `AR_${model}_${stamp}.jpg`;
@@ -1678,8 +1744,10 @@
           captureFlash.classList.add('active');
           requestAnimationFrame(() => captureFlash.classList.remove('active'));
           try {
-            const fileName = photoFileName();
-            const blob = await capturePhoto();
+            const targetIndex = currentTargetIndex();
+            const fileName = photoFileName(targetIndex);
+            const creditLabel = photoArtistLabel(targetIndex);
+            const blob = await capturePhoto(creditLabel);
             showPhotoPreview(blob, fileName);
           } catch (error) {
             console.error('[Capture] Failed to take photo', error);
