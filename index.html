@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="preload" href="./targets/targets.mind?v=20261215" as="fetch" crossorigin />
+    <link rel="preload" href="./targets/targets.mind?v=20261218" as="fetch" crossorigin />
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
     <style>
@@ -913,7 +913,7 @@
         <button id="discard-photo-button" type="button">Descartar</button>
       </div>
     </section>
-    <a-scene mindar-image="imageTargetSrc: ./targets/targets.mind?v=20261215; filterMinCF: 0.0001; filterBeta: 300; warmupTolerance: 7; missTolerance: 2; autoStart: false; uiLoading: no; uiScanning: no; uiError: no;" color-space="sRGB" renderer="colorManagement: true; antialias: false" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-scene mindar-image="imageTargetSrc: ./targets/targets.mind?v=20261218; filterMinCF: 0.0001; filterBeta: 300; warmupTolerance: 7; missTolerance: 2; autoStart: false; uiLoading: no; uiScanning: no; uiError: no;" color-space="sRGB" renderer="colorManagement: true; antialias: false" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
       <a-entity mindar-image-target="targetIndex: 0">
@@ -958,37 +958,49 @@
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 20">
       </a-entity>
+      <a-entity mindar-image-target="targetIndex: 21">
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 22">
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 23">
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 24">
+      </a-entity>
     </a-scene>
     <script>
       (() => {
         const MAX_CACHED_MODELS = 3;
         const MAX_PIXEL_RATIO = 2;
         const params = new URLSearchParams(location.search);
-        const MODEL_DIR = 'assets_opt_v006';
+        const MODEL_DIR = 'assets_opt_v007';
         // Test-only: append ?lightMaterial to replace the GLB's PBR material with Lambert.
         const USE_LIGHT_MATERIAL = params.has('lightMaterial');
         console.info(`[GLB LRU] Using models from ${MODEL_DIR}/, ${USE_LIGHT_MATERIAL ? 'light' : 'original'} material`);
         const modelPaths = [
           'Abigail_Bernardez_optimizado.glb',
+          'Agustina_Lopez_optimizado.glb',
           'Agustin_Pina_optimizado.glb',
           'Sadran_Agustin_optimizados.glb',
-          'Agustina_Lopez_optimizado.glb',
+          'Aldana_Cueva_optimizado.glb',
           'Amy_Lindo_optimizado.glb',
-          'Ariadna_Robles_optimizado.glb',
           'Cami_Casolati_optimizado.glb',
-          'Roman_Brucoli_optimizado.glb',
-          'Piputto_Facundo_optimizado.glb',
+          'Luciano_Cespi_optimizado.glb',
           'Fede_Pracias_optimizado.glb',
           'Fran_Rizzo_optimizado.glb',
-          'Ascona_Juli_optimizado.glb',
+          'Francisco_Silva_optimizado.glb',
+          'July_Kyba_optimizado.glb',
           'Violi_Luca_optimizado.glb',
           'Maite_Rodriguez_optimizado.glb',
-          'Ramos_Melody_optimizado.glb',
           'Mamciz_Pedro_optimizado.glb',
+          'Ariadna_Robles_optimizado.glb',
+          'Roman_Carrizo_optimizado.glb',
           'Roque_Casarella_optimizado.glb',
-          'Francisco_Silva_optimizado.glb',
-          'Irina_Silva_optimizado.glb',
+          'Simon_Lustou_optimizado.glb',
           'Sofi_Cravero_optimizado.glb',
+          'Irina_Silva_optimizado.glb',
+          'Ramos_Melody_optimizado.glb',
+          'Piputto_Facundo_optimizado.glb',
+          'Roman_Brucoli_optimizado.glb',
           'Virna_Vianello_optimizado.glb'
         ].map((file) => `${MODEL_DIR}/${file}`);
 
@@ -1033,7 +1045,7 @@
           }
 
           scene.addEventListener('arReady', () => {
-            const mind = resourceEntry(new URL('./targets/targets.mind?v=20261215', document.baseURI).href);
+            const mind = resourceEntry(new URL('./targets/targets.mind?v=20261218', document.baseURI).href);
             Object.assign(data.startup, {
               arReadyMs: Math.round(performance.now()),
               mindDownloadMs: mind ? Math.round(mind.responseEnd - mind.startTime) : null,
@@ -1542,7 +1554,7 @@
 
         async function prepareStartup() {
           const progressFill = document.getElementById('startup-progress-fill');
-          const targetUrl = new URL('./targets/targets.mind?v=20261215', document.baseURI);
+          const targetUrl = new URL('./targets/targets.mind?v=20261218', document.baseURI);
           const startedAt = performance.now();
           try {
             const response = await fetch(targetUrl);
