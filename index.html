@@ -3,7 +3,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0D233A" />
-    <meta name="description" content="Explorá Tornavías y descubrí los mechas de HUNT MECHAS en realidad aumentada." />
+    <meta name="description" content="Explorá el edificio NTI y descubrí los mechas de HUNT MECHAS en realidad aumentada." />
     <title>HUNT MECHAS | UNSAM</title>
     <link rel="preconnect" href="https://aframe.io" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
@@ -45,8 +45,8 @@
         width: min(82vw, 460px);
         aspect-ratio: 1.22;
         border: 0;
-        border-radius: 32px;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 377' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23CFDEEA' stroke-opacity='.94' stroke-width='5' stroke-linecap='round' stroke-dasharray='10 8'%3E%3Cpath d='M4 58V34Q4 4 34 4H58'/%3E%3Cpath d='M402 4H426Q456 4 456 34V58'/%3E%3Cpath d='M456 319V343Q456 373 426 373H402'/%3E%3Cpath d='M58 373H34Q4 373 4 343V319'/%3E%3C/g%3E%3C/svg%3E");
+        border-radius: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 377' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23CFDEEA' stroke-opacity='.94' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 52V28Q8 8 28 8H52'/%3E%3Cpath d='M408 8H432Q452 8 452 28V52'/%3E%3Cpath d='M452 325V349Q452 369 432 369H408'/%3E%3Cpath d='M52 369H28Q8 369 8 349V325'/%3E%3C/g%3E%3C/svg%3E");
         background-size: 100% 100%;
         background-repeat: no-repeat;
         filter: drop-shadow(0 0 3px rgba(8, 26, 43, 0.9));
@@ -793,11 +793,11 @@
           <span class="radar-ring"></span>
           <span class="radar-ring"></span>
         </div>
-        <div class="project-mark">21 Mechas ocultos</div>
+        <div class="project-mark">25 Mechas ocultos</div>
         <h1 id="project-title">HUNT <span class="title-accent">MECHAS</span></h1>
         <p class="project-description">
           <strong>Objetivo:</strong>
-          <span>21 Mechas están ocultos en el campus. Escaneá su insignia en Realidad Aumentada, capturalos en foto y reclamá tu recompensa.</span>
+          <span>25 Mechas están dispersos en el NTI. Escaneá su insignia en Realidad Aumentada, capturalos con una foto y coleccionalos en tu galería.</span>
         </p>
         <div class="home-actions">
           <button id="start-hunt-button" type="button">Iniciar caza</button>
@@ -913,7 +913,7 @@
         <img id="photo-preview-image" alt="Vista previa de la fotografía" />
       </div>
       <div id="photo-preview-actions">
-        <button id="save-photo-button" type="button">Guardar en galería</button>
+        <button id="save-photo-button" type="button">Guardar en dispositivo</button>
         <button id="discard-photo-button" type="button">Descartar</button>
       </div>
     </section>
@@ -1558,10 +1558,13 @@
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
+        function isAndroidDevice() {
+          return /Android/i.test(navigator.userAgent);
+        }
+
         async function savePhoto(blob, fileName) {
           const file = new File([blob], fileName, { type: blob.type });
-          // On mobile the share sheet lets the user save straight to the photo gallery.
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          if (!isAndroidDevice() && navigator.canShare && navigator.canShare({ files: [file] })) {
             try {
               await navigator.share({ files: [file] });
               return 'saved';
